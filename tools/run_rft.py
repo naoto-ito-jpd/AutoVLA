@@ -136,7 +136,7 @@ if __name__ == "__main__":
                 filename="rft-step{step}-reward{avg_train_reward:.4f}",
                 auto_insert_metric_name=False,
                 save_weights_only=True,
-                every_n_train_steps=500,
+                every_n_train_steps=50,
                 save_on_train_epoch_end=False
             ),
             LearningRateMonitor(logging_interval="step")

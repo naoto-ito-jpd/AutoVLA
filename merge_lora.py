@@ -10,7 +10,10 @@ lora_config = LoraConfig(
     r=8, lora_alpha=8, lora_dropout=0.1, bias='none'
 )
 model.autovla.vlm = get_peft_model(model.autovla.vlm, lora_config)
-ckpt_path = sorted(glob.glob('runs/sft/2026-12-07_06-05-52/*.ckpt'))[-1]
+ckpt_files = sorted(glob.glob('runs/sft/**/*.ckpt', recursive=True))
+if not ckpt_files:
+    raise FileNotFoundError("No .ckpt files found under runs/sft")
+ckpt_path = ckpt_files[-1]
 print('Loading:', ckpt_path)
 ckpt = torch.load(ckpt_path, map_location='cpu')
 model.load_state_dict(ckpt['state_dict'], strict=True)

@@ -65,7 +65,7 @@ class GRPOAutoVLA(pl.LightningModule):
 
         # sliding window for training reward
         if not inference:
-            self.window_size = config['rl']['reward'].get("sliding_window_size", 100)
+            self.window_size = config['rl']['reward'].get("sliding_window_size", 50)
             self.register_buffer("training_reward_buffer", torch.zeros(self.window_size))
             self.register_buffer("sliding_idx",   torch.zeros(1, dtype=torch.long))
             self.register_buffer("window_count",  torch.zeros(1, dtype=torch.long))
